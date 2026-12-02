@@ -746,10 +746,6 @@ select:hover {
   font-size: clamp(2.05rem, 7vw, 4.25rem);
 }
 
-.registration-intro p + p {
-  margin-top: 10px;
-}
-
 .form-panel {
   padding-top: 18px;
   border-top: 2px solid var(--spruce);
@@ -936,6 +932,7 @@ form {
   bottom: 25px;
   right: -4px;
   transform: rotate(-32deg);
+  transform-origin: 22% 55%;
 }
 
 .torso {
@@ -966,6 +963,7 @@ form {
   border-radius: 43% 47% 46% 46%;
   background: var(--plush);
   box-shadow: inset -10px -7px #9a5d43;
+  transition: transform .24s ease, translate .24s ease;
 }
 
 .ear {
@@ -977,6 +975,7 @@ form {
   border-radius: 50%;
   top: 10px;
   left: 25px;
+  transform-origin: center bottom;
 }
 
 .ear.right {
@@ -1079,21 +1078,9 @@ form {
   transform: scaleY(.15);
 }
 
-.head {
-  transition: transform .24s ease,translate .24s ease;
-}
-
 .pet[data-mood=watch] .head {
   translate: var(--head-x,4px) var(--head-y,0px);
   transform: rotate(var(--head-tilt,0deg));
-}
-
-.tail {
-  transform-origin: 22% 55%;
-}
-
-.ear {
-  transform-origin: center bottom;
 }
 
 .pet[data-gesture=perk] .ear {
@@ -1186,7 +1173,6 @@ form {
   .bench {
     grid-template-columns: minmax(0, 1fr);
   }
-
 }
 
 @media (max-width: 770px) {

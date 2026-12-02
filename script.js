@@ -64,6 +64,8 @@ function initRegistration() {
     let valid = field.validity.valid;
     if (field.id === "name") valid = field.value.trim().length >= 2;
     if (field === password) valid = field.value.length >= 8;
+    // Штатна перевірка type="email" пропускає «a@b» без домену верхнього рівня.
+    if (field.id === "email") valid = valid && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(field.value);
     const feedback = document.getElementById(field.id + "-feedback");
     field.setAttribute("aria-invalid", String(!valid));
     feedback.textContent = valid ? "" : messages[field.id];
