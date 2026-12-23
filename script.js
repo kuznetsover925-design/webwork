@@ -62,8 +62,8 @@ function initRegistration() {
 
   function checkField(field) {
     let valid = field.validity.valid;
-    if (field.id === "name") valid = field.value.trim().length >= 2;
-    if (field === password) valid = field.value.length >= 8;
+    if (field.id === "name") valid = field.value.trim().length >= field.minLength;
+    if (field === password) valid = field.value.length >= password.minLength;
     // Штатна перевірка type="email" пропускає «a@b» без домену верхнього рівня.
     if (field.id === "email") valid = valid && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(field.value);
     const feedback = document.getElementById(field.id + "-feedback");
@@ -108,7 +108,7 @@ function initRegistration() {
         react(field === password ? "hide" : "watch", "Вийшло! Це поле вже в порядку.", "perk");
       } else if (field.id === "country" && field.value) {
         react("watch", "Країну обрано!", "nod");
-      } else if (field === password && field.value.length < 8) {
+      } else if (field === password && field.value.length < password.minLength) {
         passwordWasLongEnough = false;
       } else if (field === password && !passwordWasLongEnough) {
         passwordWasLongEnough = true;
@@ -145,8 +145,6 @@ function initRegistration() {
   form.noValidate = true;
   document.getElementById("submit-form").disabled = false;
 }
-
-initRegistration();
 
 const signalLabels = {
   videoStarted: "Відео запущено",
@@ -258,7 +256,7 @@ function initPlayer(player) {
 
   mute.addEventListener("click", () => {
     const silent = media.muted || media.volume === 0;
-    if (silent && media.volume === 0) media.volume = 0.7;
+    if (media.volume === 0) media.volume = 0.7;
     media.muted = !silent;
   });
 
@@ -494,13 +492,6 @@ function initNotifications() {
   });
 }
 
-const playCopyCue = initInterfaceSound();
-
-document.querySelectorAll("[data-player]").forEach(initPlayer);
-initClipboard(playCopyCue);
-initGeolocation();
-initNotifications();
-
 function initWebLab() {
   const panel = document.getElementById("sample");
   if (!panel) return;
@@ -578,4 +569,10 @@ function initWebLab() {
   }
 }
 
+initRegistration();
+const playCopyCue = initInterfaceSound();
+document.querySelectorAll("[data-player]").forEach(initPlayer);
+initClipboard(playCopyCue);
+initGeolocation();
+initNotifications();
 initWebLab();

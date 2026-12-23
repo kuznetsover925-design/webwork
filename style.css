@@ -892,9 +892,6 @@ form {
   margin-top: 8px;
   color: var(--spruce);
 }
-@media (prefers-reduced-motion: reduce) {
-  .sample .lift-car, .sample .lift-car span { transition: none; }
-}
 
 .stage {
   height: 225px;
@@ -1168,7 +1165,6 @@ form {
   margin-top: 8px;
 }
 
-
 @media (max-width: 990px) {
   .bench {
     grid-template-columns: minmax(0, 1fr);
@@ -1253,12 +1249,16 @@ blockquote {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sample .lift-car,
+  .sample .lift-car span {
+    transition: none;
+  }
+
   .pet,
   .pet * {
     animation: none !important;
     transition: none !important;
   }
-
 
   .pixel-fan.is-active span,
   .location-ring.is-active,
