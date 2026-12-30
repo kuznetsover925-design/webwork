@@ -4,58 +4,65 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Вебмайстерня IT / Security. Спробуй мультимедіа, буфер обміну, геолокацію й системні сповіщення.">
-  <meta name="theme-color" content="#f7f5ed">
+  <meta name="theme-color" content="#f9f8f2">
   <title>Вебмайстерня · Журнал сигналів</title>
+  <link rel="icon" href="media/terminal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">До основного вмісту</a>
   <header class="topbar">
     <div class="shell topbar-inner">
       <a class="brand" href="index.html" aria-label="IT Security, головна">
-        <span class="brand-icon" aria-hidden="true">›_</span> IT / SECURITY
+        <img src="media/terminal.svg" width="38" height="38" alt="">
+        IT <span>/</span> SECURITY
       </a>
       <nav aria-label="Основна навігація">
         <a href="#media">Медіа</a>
         <a href="#browser-api">Спробуй браузер</a>
         <a href="#about">Основи вебу</a>
-        <a class="nav-form" href="register.html">Реєстрація <span aria-hidden="true">↗</span></a>
       </nav>
+      <a class="nav-form button" href="register.html">Реєстрація <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
     </div>
   </header>
 
   <main class="shell" id="main" tabindex="-1">
     <section class="intro" aria-labelledby="page-title">
       <div>
-        <p class="section-label">Інтернет-технології та інформаційна безпека</p>
+        <p class="section-label">Інтернет-технології та безпека</p>
         <h1 id="page-title">Вебмайстерня<span>.</span></h1>
       </div>
-      <p>Натисни кнопку, щоб побачити, як браузер відповідає. Результат буде поруч, а короткий статус з’явиться в журналі.</p>
+      <p>Подивись, як працює веб, і спробуй сам. Запусти відео, перевір можливості браузера та виклич ліфт за допомогою JavaScript.</p>
     </section>
 
+    <noscript><p class="api-context">Увімкни JavaScript для інтерактивних вправ. Відео й аудіо можна відтворити кнопками браузера.</p></noscript>
     <section class="media-layout" id="media" aria-label="Мультимедіа">
       <section class="video-demo" data-player="video" aria-labelledby="video-title">
         <div class="player-heading">
-          <h2 id="video-title">Хто зламав ліфт?</h2>
+          <h2 id="video-title"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18v12H3zM3 8 2 4l18-3 1 4zM8 3l3 3m4-4 3 3M10 12l5 2-5 3z"/></svg> Хто зламав ліфт?</h2>
+          <span class="duration">00:39</span>
         </div>
-        <video controls playsinline width="1920" height="1080" preload="metadata"
-               aria-labelledby="video-title" poster="media/browser-signal-poster.jpg" src="media/browser-signal.mp4">
-          <track kind="captions" src="media/browser-signal-uk.vtt" srclang="uk" label="Українська">
-          Твій браузер не підтримує відео.
-        </video>
+        <div class="screen">
+          <video controls playsinline width="1920" height="1080" preload="metadata"
+                 aria-labelledby="video-title" poster="media/lift.webp" src="media/browser-signal.mp4">
+            <track kind="captions" src="media/browser-signal-uk.vtt" srclang="uk" label="Українська">
+            Твій браузер не підтримує відео.
+          </video>
+          <button type="button" class="cover-play" aria-label="Відтворити відео" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></svg></button>
+        </div>
         <div class="player-controls">
-          <div class="player-buttons" role="group" aria-label="Керування відео">
-            <button type="button" data-play lang="en">Play</button>
-            <button type="button" data-pause lang="en">Pause</button>
-            <button type="button" data-mute lang="en">Mute</button>
+          <div class="player-buttons" hidden role="group" aria-label="Керування відео">
+            <button type="button" data-play lang="en"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></svg> <span>Play</span></button>
+            <button type="button" data-pause lang="en"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5v14m10-14v14" stroke-width="4"/></svg> <span>Pause</span></button>
+            <button type="button" data-mute lang="en"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></svg> <span>Mute</span></button>
           </div>
-          <div class="playback-readout">
+          <div class="playback-readout" hidden>
             <span class="playback-meter" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
             <p class="status" data-player-status role="status">Готове до відтворення.</p>
           </div>
         </div>
         <details class="transcript">
-          <summary>Текстова версія відео</summary>
+          <summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 11h6m-6 4h6"/></svg> Текстова версія відео <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
           <ol>
             <li>Мешканець натискає кнопку, але ліфт стоїть на сьомому поверсі.</li>
             <li>HTML додає кнопку з підписом. CSS змінює її вигляд, зокрема під час натискання.</li>
@@ -68,40 +75,52 @@
       <div class="media-side">
         <section class="audio-demo" data-player="audio" aria-labelledby="audio-title">
           <div class="player-heading">
-            <h2 id="audio-title">Сигнал майстерні</h2>
+            <h2 id="audio-title"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-13v8m4-11v14m4-9v4"/></svg> Сигнал майстерні</h2>
           </div>
-          <p>Звуковий фрагмент із відео «Хто зламав ліфт?» — від виклику до прибуття кабіни.</p>
-          <div class="waveform" aria-hidden="true">
-            <span style="--level:86%"></span><span style="--level:24%"></span><span style="--level:5%"></span><span style="--level:5%"></span>
-            <span style="--level:5%"></span><span style="--level:5%"></span><span style="--level:5%"></span><span style="--level:5%"></span>
-            <span style="--level:5%"></span><span style="--level:5%"></span><span style="--level:5%"></span><span style="--level:86%"></span>
-            <span style="--level:8%"></span><span style="--level:5%"></span><span style="--level:5%"></span><span style="--level:5%"></span>
-            <span style="--level:5%"></span><span style="--level:5%"></span><span style="--level:5%"></span><span style="--level:5%"></span>
-            <span style="--level:5%"></span><span style="--level:95%"></span><span style="--level:76%"></span><span style="--level:5%"></span>
-          </div>
+          <p>Фрагмент із відео. Послухай, як звучить виклик і прибуття ліфта.</p>
+          <!-- Пікові рівні 96 послідовних фрагментів запису. -->
+          <svg class="waveform" aria-hidden="true" viewBox="0 0 384 80" preserveAspectRatio="none"
+               stroke-width="2.5" stroke-linecap="round">
+            <path id="wave" d="M2 38v4 M6 4v72 M10 5v70 M14 12v56 M18 20v40 M22 27v26
+              M26 35v10 M30 38v4 M34 38v4 M38 38v4 M42 38v4 M46 38v4
+              M50 38v4 M54 38v4 M58 38v4 M62 38v4 M66 38v4 M70 38v4
+              M74 38v4 M78 38v4 M82 38v4 M86 38v4 M90 38v4 M94 38v4
+              M98 38v4 M102 38v4 M106 38v4 M110 38v4 M114 38v4 M118 38v4
+              M122 38v4 M126 38v4 M130 38v4 M134 38v4 M138 38v4 M142 38v4
+              M146 38v4 M150 38v4 M154 38v4 M158 38v4 M162 38v4 M166 38v4
+              M170 38v4 M174 38v4 M178 4v72 M182 5v70 M186 12v56 M190 20v40
+              M194 27v26 M198 35v10 M202 38v4 M206 38v4 M210 38v4 M214 38v4
+              M218 38v4 M222 38v4 M226 38v4 M230 38v4 M234 38v4 M238 38v4
+              M242 38v4 M246 38v4 M250 38v4 M254 38v4 M258 38v4 M262 38v4
+              M266 38v4 M270 38v4 M274 38v4 M278 38v4 M282 38v4 M286 38v4
+              M290 38v4 M294 38v4 M298 38v4 M302 38v4 M306 38v4 M310 38v4
+              M314 38v4 M318 38v4 M322 38v4 M326 38v4 M330 38v4 M334 38v4
+              M338 4v72 M342 5v70 M346 12v56 M350 2v76 M354 6v68 M358 15v50
+              M362 23v34 M366 30v20 M370 38v4 M374 38v4 M378 38v4 M382 38v4"/>
+            <use href="#wave"/>
+          </svg>
           <audio controls preload="metadata" aria-labelledby="audio-title" src="media/browser-signal.wav">
             Твій браузер не підтримує аудіо.
           </audio>
-          <div class="player-buttons" role="group" aria-label="Керування аудіо">
-            <button type="button" data-play lang="en">Play</button>
-            <button type="button" data-pause lang="en">Pause</button>
-            <button type="button" data-mute lang="en">Mute</button>
+          <div class="player-buttons" hidden role="group" aria-label="Керування аудіо">
+            <button type="button" data-play lang="en"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></svg> <span>Play</span></button>
+            <button type="button" data-pause lang="en"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5v14m10-14v14" stroke-width="4"/></svg> <span>Pause</span></button>
+            <button type="button" data-mute lang="en"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></svg> <span>Mute</span></button>
           </div>
-          <div class="playback-readout">
+          <div class="playback-readout" hidden>
             <span class="playback-meter" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
             <p class="status" data-player-status role="status">Готове до відтворення.</p>
           </div>
         </section>
 
-        <div class="sound-panel">
+        <div class="sound-panel" hidden>
           <div class="sound-setting">
             <button class="sound-toggle" type="button" id="sound-toggle" aria-pressed="false" disabled>
-              <span class="switch-track" aria-hidden="true"></span>
               Звук інтерфейсу
+              <span class="switch-track" aria-hidden="true"></span>
             </button>
-            <span class="status" id="sound-state" aria-hidden="true">Вимкнено</span>
           </div>
-          <p>Короткий сигнал лише після успішного копіювання.</p>
+          <p>Короткий сигнал після успішного копіювання тексту.</p>
           <p class="status" id="sound-status" role="status"></p>
           <audio id="interface-cue" preload="none" src="media/copy-ok.wav" hidden></audio>
         </div>
@@ -111,14 +130,14 @@
     <section class="lesson" id="browser-api" aria-labelledby="api-title">
       <div class="lesson-heading">
         <h2 id="api-title">Спробуй браузер</h2>
-        <p>Кожна кнопка звертається до окремої можливості браузера.</p>
+        <p>Перевір три функції браузера й простеж за результатами в журналі.</p>
       </div>
       <p class="api-context" id="api-context" hidden>Щоб перевірити дозволи браузера, запусти сайт через <code>localhost</code> або HTTPS.</p>
-      <div class="bench">
+      <div class="bench" hidden>
         <div class="api-list">
           <section class="api-row" id="clipboard-demo" aria-labelledby="clipboard-title">
             <div class="api-task">
-              <h3 id="clipboard-title">Буфер обміну</h3>
+              <h3 id="clipboard-title"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM5 15H3V3h11v2"/></svg> Буфер обміну</h3>
               <label for="copy-text">Текст для копіювання</label>
               <input id="copy-text" type="text" value="Привіт із Вебмайстерні!" autocomplete="off">
             </div>
@@ -130,11 +149,11 @@
           </section>
           <section class="api-row" id="geolocation-demo" aria-labelledby="geo-title">
             <div class="api-task">
-              <h3 id="geo-title">Геолокація</h3>
+              <h3 id="geo-title"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg> Геолокація</h3>
               <p>Координати залишаються на сторінці.</p>
             </div>
             <div class="api-action">
-              <button type="button" id="geo-button">Визначити геолокацію</button>
+              <button type="button" id="geo-button">Визначити місце</button>
             </div>
             <div class="geo-result">
               <span class="location-ring" id="geo-effect" aria-hidden="true"></span>
@@ -143,11 +162,11 @@
           </section>
           <section class="api-row" id="notification-demo" aria-labelledby="notify-title">
             <div class="api-task">
-              <h3 id="notify-title">Сповіщення</h3>
+              <h3 id="notify-title"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17h18l-2-4v-3a7 7 0 0 0-14 0v3zM10 21h4M12 3V1"/></svg> Сповіщення</h3>
               <p>Спробуй надіслати системне сповіщення.</p>
             </div>
             <div class="api-action">
-              <button type="button" id="notify-button" aria-describedby="notify-permission">Показати сповіщення</button>
+              <button type="button" id="notify-button" aria-describedby="notify-permission">Сповістити</button>
             </div>
             <div>
               <p class="permission" id="notify-permission">Стан дозволу можна перевірити після запуску JavaScript.</p>
@@ -157,8 +176,11 @@
         </div>
 
         <aside class="journal" aria-labelledby="journal-title">
-          <h3 id="journal-title">Журнал сигналів</h3>
-          <p class="log-empty" id="log-empty">Поки що немає записів.</p>
+          <div class="journal-head">
+            <h3 id="journal-title"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg> Журнал сигналів</h3>
+            <button type="button" id="clear-log" aria-label="Очистити журнал" title="Очистити журнал" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7"/></svg></button>
+          </div>
+          <p class="log-empty" id="log-empty">Тут з’являться чотири останні дії.</p>
           <ul class="signal-log" id="signal-log" role="list"></ul>
         </aside>
       </div>
@@ -169,7 +191,7 @@
         <h2 id="about-title">Основи вебу</h2>
         <p>Розмітка задає зміст, стилі визначають вигляд, скрипт обробляє дії.</p>
       </div>
-      <div class="web-lab">
+      <div class="web-lab" hidden>
         <div>
           <h3>Одна кнопка, три шари</h3>
           <div class="switches" role="group" aria-label="Шар прикладу">
@@ -177,6 +199,7 @@
             <button type="button" data-step="css" aria-pressed="false">CSS</button>
             <button type="button" data-step="js" aria-pressed="false">JavaScript</button>
           </div>
+          <pre><code id="lesson-code"></code></pre>
           <p id="lesson-explain" role="status">HTML додає номер поверху й кнопку виклику.</p>
         </div>
         <div class="sample" id="sample" data-step="html">
@@ -212,7 +235,7 @@
             <li>З’ясуй, навіщо потрібні поля.</li>
             <li>Для навчання використовуй вигадані дані.</li>
           </ol>
-          <a class="button" href="register.html">Спробувати форму <span aria-hidden="true">↗</span></a>
+          <a class="button" href="register.html">Спробувати форму <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
         </div>
       </div>
       <blockquote>
@@ -224,7 +247,7 @@
 
   <footer class="footer shell">
     <p>Вебмайстерня · IT / Security</p>
-    <a href="#page-title">На початок ↑</a>
+    <a href="#top">На початок ↑</a>
   </footer>
   <script src="script.js" defer></script>
 </body>

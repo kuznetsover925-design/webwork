@@ -1,151 +1,5 @@
 "use strict";
 
-function initRegistration() {
-  const form = document.getElementById("registration-form");
-  if (!form) return;
-
-  const password = document.getElementById("password");
-  const toggle = document.getElementById("toggle-password");
-  const status = document.getElementById("form-status");
-  const pet = document.getElementById("pixel");
-  const line = document.getElementById("pet-line");
-  const fields = [...form.querySelectorAll("input, select")];
-  const layout = matchMedia("(max-width: 770px)");
-  let passwordWasLongEnough = false;
-  const messages = {
-    name: "Введіть ім’я щонайменше з двох символів.",
-    email: "Вкажіть адресу у форматі olena@example.test.",
-    password: "Введіть щонайменше 8 символів.",
-    country: "Оберіть країну зі списку.",
-  };
-
-  function react(mood, caption, gesture) {
-    if (pet.dataset.mood !== mood) pet.dataset.mood = mood;
-    if (line.textContent !== caption) line.textContent = caption;
-    if (gesture) pet.dataset.gesture = gesture;
-    else if (pet.dataset.gesture) delete pet.dataset.gesture;
-  }
-
-  function lookAt(field) {
-    const stacked = layout.matches;
-    const progress = field.tagName === "INPUT" ? Math.min(1, (field.selectionEnd ?? field.value.length) / 18) : 0;
-    const horizontal = stacked ? (progress - .5) * 8 : 5 + progress * 5;
-    const vertical = stacked ? 8 : field.id === "name" ? -2 : field.id === "email" ? 3 : 7;
-    pet.style.setProperty("--look-x", `${horizontal}px`);
-    pet.style.setProperty("--look-y", `${vertical}px`);
-    pet.style.setProperty("--head-x", stacked ? "0px" : "6px");
-    pet.style.setProperty("--head-y", stacked ? "6px" : "0px");
-    pet.style.setProperty("--head-tilt", stacked ? "0deg" : `${6 + progress * 5}deg`);
-  }
-
-  function privatePose(field) {
-    const hide = field === password || field === toggle;
-    pet.dataset.private = String(hide);
-    return hide;
-  }
-
-  function watch(field) {
-    if (privatePose(field)) {
-      react("hide", "Я прикриваю очі.");
-    } else if (fields.includes(field)) {
-      lookAt(field);
-      react("watch", field.id === "country" ? "Обираємо країну." : "Я стежу за рядком.");
-    } else {
-      react("idle", "Я поруч.");
-    }
-  }
-
-  function setPasswordVisible(visible) {
-    password.type = visible ? "text" : "password";
-    toggle.textContent = visible ? "Приховати" : "Показати";
-  }
-
-  function checkField(field) {
-    let valid = field.validity.valid;
-    if (field.id === "name") valid = field.value.trim().length >= field.minLength;
-    if (field === password) valid = field.value.length >= password.minLength;
-    // Штатна перевірка type="email" пропускає «a@b» без домену верхнього рівня.
-    if (field.id === "email") valid = valid && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(field.value);
-    const feedback = document.getElementById(field.id + "-feedback");
-    field.setAttribute("aria-invalid", String(!valid));
-    feedback.textContent = valid ? "" : messages[field.id];
-
-    return valid;
-  }
-
-  toggle.addEventListener("click", () => {
-    setPasswordVisible(password.type === "password");
-    privatePose(toggle);
-    react("hide", "Я все ще не підглядаю.", "reveal");
-  });
-
-  form.addEventListener("focusin", (event) => watch(event.target));
-  form.addEventListener("focusout", (event) => {
-    if (!form.contains(event.relatedTarget)) {
-      privatePose(null);
-      if (pet.dataset.mood !== "success") react("idle", "Я поруч.");
-    }
-  });
-
-  for (const field of fields) {
-    document.getElementById(field.id + "-feedback").dataset.hint = messages[field.id];
-    if (field !== password) {
-      const followCaret = () => {
-        if (field === document.activeElement && pet.dataset.mood === "watch") lookAt(field);
-      };
-      for (const event of ["keyup", "click", "select"]) field.addEventListener(event, followCaret);
-    }
-    field.addEventListener("input", () => {
-      status.textContent = "";
-      const hadError = field.getAttribute("aria-invalid") === "true";
-      if (hadError && !checkField(field)) {
-        if (field !== password) lookAt(field);
-        return;
-      }
-      watch(field);
-      if (hadError) {
-        if (field === password) passwordWasLongEnough = true;
-        react(field === password ? "hide" : "watch", "Вийшло! Це поле вже в порядку.", "perk");
-      } else if (field.id === "country" && field.value) {
-        react("watch", "Країну обрано!", "nod");
-      } else if (field === password && field.value.length < password.minLength) {
-        passwordWasLongEnough = false;
-      } else if (field === password && !passwordWasLongEnough) {
-        passwordWasLongEnough = true;
-        react("hide", "Вісім символів є!", "perk");
-      }
-    });
-  }
-
-  layout.addEventListener("change", () => {
-    const field = document.activeElement;
-    if (fields.includes(field) && field !== password) lookAt(field);
-  });
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const invalid = fields.filter((field) => !checkField(field));
-    if (invalid.length) {
-      const field = invalid[0];
-      field.focus();
-      if (!privatePose(field)) lookAt(field);
-      react("error", "Ой, під полем є підказка.");
-      status.textContent = "Перевірте виділені поля.";
-      return;
-    }
-
-    form.reset();
-    passwordWasLongEnough = false;
-    setPasswordVisible(false);
-    privatePose(document.activeElement);
-    react("success", "Усе правильно!");
-    status.textContent = "Форму перевірено. Поля очищено.";
-  });
-
-  form.noValidate = true;
-  document.getElementById("submit-form").disabled = false;
-}
-
 const signalLabels = {
   videoStarted: "Відео запущено",
   audioStarted: "Аудіо запущено",
@@ -159,16 +13,25 @@ const signalLabels = {
   liftArrived: "Ліфт прибув на перший поверх",
 };
 
-function addSignal(key) {
+function initJournal() {
   const log = document.getElementById("signal-log");
-  if (!log || !Object.hasOwn(signalLabels, key)) return;
+  const empty = document.getElementById("log-empty");
+  const clear = document.getElementById("clear-log");
+  clear.addEventListener("click", () => {
+    log.replaceChildren();
+    empty.hidden = false;
+    clear.disabled = true;
+  });
 
-  // Журнал містить лише фіксовані підписи. Введені або отримані дані сюди не потрапляють.
-  const entry = document.createElement("li");
-  entry.textContent = signalLabels[key];
-  log.prepend(entry);
-  if (log.children.length > 4) log.lastElementChild.remove();
-  document.getElementById("log-empty").hidden = true;
+  // Лише фіксовані підписи, без тексту з буфера чи координат.
+  return function addSignal(key) {
+    const entry = document.createElement("li");
+    entry.textContent = signalLabels[key];
+    log.prepend(entry);
+    if (log.children.length > 4) log.lastElementChild.remove();
+    empty.hidden = true;
+    clear.disabled = false;
+  };
 }
 
 function flashEffect(effect) {
@@ -182,16 +45,15 @@ function initInterfaceSound() {
   const toggle = document.getElementById("sound-toggle");
   if (!toggle) return;
 
-  const label = document.getElementById("sound-state");
   const status = document.getElementById("sound-status");
   const cue = document.getElementById("interface-cue");
   cue.volume = 0.45;
   toggle.disabled = false;
+  toggle.closest(".sound-panel").hidden = false;
 
   toggle.addEventListener("click", () => {
     const enabled = toggle.getAttribute("aria-pressed") === "false";
     toggle.setAttribute("aria-pressed", String(enabled));
-    label.textContent = enabled ? "Увімкнено" : "Вимкнено";
     status.textContent = "";
     if (!enabled) cue.pause();
   });
@@ -215,33 +77,44 @@ function initPlayer(player) {
   const pause = player.querySelector("[data-pause]");
   const mute = player.querySelector("[data-mute]");
   const status = player.querySelector("[data-player-status]");
+  const cover = player.querySelector(".cover-play");
+  const waveform = player.querySelector(".waveform");
+  player.querySelector(".player-buttons").hidden = false;
+  player.querySelector(".playback-readout").hidden = false;
+  if (waveform) {
+    media.addEventListener("timeupdate", () => {
+      const progress = media.duration ? media.currentTime / media.duration : 0;
+      waveform.style.setProperty("--played", progress * 100 + "%");
+    });
+  }
   let playbackFailed = false;
   let isPlaying = false;
   let loggedRun = false;
 
   function updatePlayerStatus() {
     const silent = media.muted || media.volume === 0;
-    mute.textContent = silent ? "Unmute" : "Mute";
+    mute.querySelector("span").textContent = silent ? "Unmute" : "Mute";
+    mute.classList.toggle("is-muted", silent);
     player.classList.toggle("is-playing", isPlaying);
-    let playback = "Готове до відтворення.";
+    let playback = "Готово до відтворення";
     if (media.error) {
       playback = "Медіафайл не завантажився.";
     } else if (playbackFailed) {
       playback = "Не вдалося почати відтворення.";
     } else if (media.ended) {
-      playback = "Відтворення завершено.";
+      playback = "Відтворення завершено";
     } else if (isPlaying) {
-      playback = "Відтворюється.";
+      playback = "Відтворюється";
     } else if (!media.paused) {
       playback = "Медіа завантажується…";
     } else if (media.currentTime > 0) {
-      playback = "На паузі.";
+      playback = "На паузі";
     }
-    const message = playback + (silent ? " Звук вимкнено." : " Звук увімкнено.");
+    const message = playback + (silent && !playbackFailed && !media.error ? " · Без звуку" : "");
     if (status.textContent !== message) status.textContent = message;
   }
 
-  play.addEventListener("click", async () => {
+  async function startPlayback() {
     playbackFailed = false;
     try {
       await media.play();
@@ -250,7 +123,21 @@ function initPlayer(player) {
       playbackFailed = error.name !== "AbortError" && media.paused;
     }
     updatePlayerStatus();
-  });
+  }
+
+  play.addEventListener("click", startPlayback);
+  if (cover && !media.error && media.paused) {
+    media.controls = false;
+    cover.hidden = false;
+    cover.addEventListener("click", startPlayback);
+  }
+
+  function showNativeControls() {
+    if (!cover || cover.hidden) return;
+    media.controls = true;
+    if (document.activeElement === cover) media.focus({ preventScroll: true });
+    cover.hidden = true;
+  }
 
   pause.addEventListener("click", () => media.pause());
 
@@ -285,7 +172,16 @@ function initPlayer(player) {
     isPlaying = false;
     updatePlayerStatus();
   });
-  media.addEventListener("play", updatePlayerStatus);
+  media.addEventListener("error", showNativeControls);
+  media.addEventListener("play", () => {
+    showNativeControls();
+    if (!media.paused) {
+      for (const other of document.querySelectorAll("[data-player] :is(video, audio)")) {
+        if (other !== media) other.pause();
+      }
+    }
+    updatePlayerStatus();
+  });
   media.addEventListener("volumechange", updatePlayerStatus);
   updatePlayerStatus();
 }
@@ -305,21 +201,25 @@ function initClipboard(playCopyCue) {
       status.textContent = "Буфер обміну недоступний. Спробуй localhost або HTTPS.";
       return;
     }
-    if (!input.value) {
+    const text = input.value;
+    if (!text.trim()) {
       status.textContent = "Введи текст для копіювання.";
       return;
     }
 
     button.setAttribute("aria-disabled", "true");
+    status.textContent = "Копіюємо…";
     try {
-      await navigator.clipboard.writeText(input.value);
+      await navigator.clipboard.writeText(text);
+      if (text !== input.value) return;
       status.textContent = "Текст скопійовано.";
       addSignal("copied");
       flashEffect(effect);
       playCopyCue?.();
     } catch (error) {
+      if (text !== input.value) return;
       status.textContent = error.name === "NotAllowedError"
-        ? "Браузер не дозволив копіювання. Спробуй localhost або HTTPS."
+        ? "Браузер не дозволив копіювання. Виділи текст і скопіюй вручну."
         : "Не вдалося скопіювати текст.";
     } finally {
       button.removeAttribute("aria-disabled");
@@ -368,7 +268,11 @@ function initGeolocation() {
 
     status.textContent = "Очікуємо на дозвіл і координати…";
     button.setAttribute("aria-disabled", "true");
-    navigator.geolocation.getCurrentPosition(showPosition, showLocationError, { timeout: 10000 });
+    try {
+      navigator.geolocation.getCurrentPosition(showPosition, showLocationError, { timeout: 10000 });
+    } catch (error) {
+      showLocationError(error);
+    }
   });
 }
 
@@ -501,6 +405,16 @@ function initWebLab() {
   const display = document.getElementById("lift-floor");
   const status = document.getElementById("sample-result");
   const explanation = document.getElementById("lesson-explain");
+  const code = document.getElementById("lesson-code");
+  const floorTime = 450;
+  panel.style.setProperty("--ride-time", 6 * floorTime + "ms");
+  const snippets = {
+    html: '<button id="sample-action">\n  Викликати\n</button>',
+    css: '#sample-action:active {\n  background: #ffcb83;\n}',
+    js: 'const call = document\n  .querySelector(\n    "#sample-action"\n  );\ncall.addEventListener(\n  "click", callLift\n);',
+  };
+  code.textContent = snippets.html;
+  panel.closest(".web-lab").hidden = false;
   const captions = {
     html: "HTML додає номер поверху й кнопку виклику.",
     css: "Притримай кнопку: вона підсвітиться, а поверх залишиться тим самим.",
@@ -512,7 +426,6 @@ function initWebLab() {
   function showFloor(number) {
     floor = number;
     display.textContent = String(number);
-    panel.style.setProperty("--travel", (7 - floor) * 13 + "px");
   }
 
   function resetLift() {
@@ -530,7 +443,7 @@ function initWebLab() {
     panel.classList.remove("moving");
     panel.classList.add("arrived");
     call.removeAttribute("aria-disabled");
-    call.textContent = "Повернути на сьомий";
+    call.textContent = "Повернути на 7-й";
     status.textContent = "Поверх 1. Двері відчинено.";
     addSignal("liftArrived");
   }
@@ -548,11 +461,10 @@ function initWebLab() {
     panel.classList.add("moving");
     call.setAttribute("aria-disabled", "true");
     status.textContent = "Кабіна їде.";
-    showFloor(6);
     timer = setInterval(() => {
-      if (floor === 1) arrive();
+      if (floor === 2) arrive();
       else showFloor(floor - 1);
-    }, 450);
+    }, floorTime);
   }
 
   for (const layer of layers) {
@@ -562,6 +474,7 @@ function initWebLab() {
       resetLift();
       panel.dataset.step = step;
       explanation.textContent = captions[step];
+      code.textContent = snippets[step];
       for (const item of layers) item.setAttribute("aria-pressed", String(item === layer));
       call.removeEventListener("click", callLift);
       if (step === "js") call.addEventListener("click", callLift);
@@ -569,10 +482,11 @@ function initWebLab() {
   }
 }
 
-initRegistration();
+const addSignal = initJournal();
 const playCopyCue = initInterfaceSound();
 document.querySelectorAll("[data-player]").forEach(initPlayer);
 initClipboard(playCopyCue);
 initGeolocation();
 initNotifications();
+document.querySelector(".bench").hidden = false;
 initWebLab();

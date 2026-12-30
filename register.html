@@ -4,27 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Демонстраційна форма реєстрації у Вебмайстерні IT / Security.">
-  <meta name="theme-color" content="#f7f5ed">
+  <meta name="theme-color" content="#f9f8f2">
   <title>Реєстрація · Вебмайстерня</title>
+  <link rel="icon" href="media/terminal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/registration.css">
 </head>
 <body>
   <a class="skip-link" href="#main">До основного вмісту</a>
   <header class="topbar">
     <div class="shell topbar-inner">
-      <a class="brand" href="index.html" aria-label="IT Security, головна"><span class="brand-icon" aria-hidden="true">›_</span> IT / SECURITY</a>
+      <a class="brand" href="index.html" aria-label="IT Security, головна">
+        <img src="media/terminal.svg" width="38" height="38" alt="">
+        IT <span>/</span> SECURITY
+      </a>
       <nav aria-label="Основна навігація">
+        <a href="index.html#media">Медіа</a>
+        <a href="index.html#browser-api">Спробуй браузер</a>
         <a href="index.html#about">Основи вебу</a>
-        <a class="nav-form" href="register.html" aria-current="page">Реєстрація</a>
       </nav>
+      <a class="nav-form button" href="register.html" aria-current="page">Реєстрація <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
     </div>
   </header>
 
   <main class="shell registration" id="main" tabindex="-1">
     <section class="registration-intro" aria-labelledby="page-title">
-      <a href="index.html">← На головну</a>
+      <a href="index.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg> На головну</a>
       <h1 id="page-title">Реєстрація<span>.</span></h1>
-      <p>Спробуйте, як браузер перевіряє введені дані.</p>
+      <p>Перевір, як працює форма. Піксель допоможе розібратися з підказками.</p>
       <div class="stage" aria-hidden="true">
         <div class="pet" id="pixel" data-mood="idle">
           <span class="tail"></span><span class="torso"></span><span class="ear"></span><span class="ear right"></span>
@@ -36,7 +43,7 @@
     </section>
     <section class="form-panel" aria-labelledby="form-title">
       <h2 id="form-title">Реєстрація користувача</h2>
-      <p class="small">Усі поля обов’язкові. Використай вигадані дані: форма нічого не надсилає.</p>
+      <p class="small">Усі поля обов’язкові. Використай вигадані дані. Форма нічого не надсилає.</p>
       <form id="registration-form" autocomplete="off">
         <!-- Поля без name не включаються до даних навіть при штатному надсиланні форми. -->
         <div class="field">
@@ -53,7 +60,7 @@
           <label for="password">Пароль</label>
           <div class="password-row">
             <input type="password" id="password" minlength="8" aria-describedby="password-hint password-feedback" autocomplete="new-password" required>
-            <button type="button" id="toggle-password" aria-controls="password">Показати</button>
+            <button type="button" id="toggle-password" disabled aria-controls="password">Показати</button>
           </div>
           <p class="small hint" id="password-hint">Щонайменше 8 символів.</p>
           <p class="field-feedback" id="password-feedback"></p>
@@ -61,7 +68,7 @@
         <div class="field">
           <label for="country">Країна</label>
           <select id="country" aria-describedby="country-feedback" required>
-            <option value="">Оберіть країну</option>
+            <option value="">Обери країну</option>
             <option>Україна</option>
             <option>Німеччина</option>
             <option>Польща</option>
@@ -72,9 +79,9 @@
           </select>
           <p class="field-feedback" id="country-feedback"></p>
         </div>
-        <button class="button" id="submit-form" type="submit" disabled>Перевірити форму</button>
+        <button class="button" id="submit-form" type="submit" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg> Перевірити форму</button>
         <p class="status" id="form-status" role="status"></p>
-        <noscript><p>Для перевірки форми увімкніть JavaScript.</p></noscript>
+        <noscript><p>Для перевірки форми увімкни JavaScript.</p></noscript>
       </form>
     </section>
   </main>
@@ -83,6 +90,6 @@
     <p>Інтернет-технології та інформаційна безпека</p>
     <a href="index.html">Вебмайстерня</a>
   </footer>
-  <script src="script.js" defer></script>
+  <script src="js/registration.js" defer></script>
 </body>
 </html>
